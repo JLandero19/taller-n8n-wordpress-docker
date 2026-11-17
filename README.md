@@ -50,3 +50,12 @@ services:
         define( 'SCRIPT_DEBUG', true );
         define( 'WP_ENVIRONMENT_TYPE', 'local' );
 ```
+## Conexión de WordPress a n8n
+Pasos a seguir para que `n8n` se pueda comunicar con `WordPress`:
+1. En WordPress, hacer clic arriba a la derecha en nuestro usuario, buscar *Contraseñas de aplicación* escribir un nombre `n8n`, aparecerá una contraseña que tenemos que guardar.
+2. En WordPress, en el menú lateral `Ajustes > Enlaces permanentes` cambiar `Estructura de enlaces permanentes` a `Nombre de la entrada`.
+3. En n8n, en el menú lateral `Overview > Credentials` (Hay que buscarlo), para que se realice la conexión necesitamos los siguientes datos:
+  - Username: [Usuario de WordPress]
+  - Password: [Contraseña de aplicación]
+  - WordPress URL: http//:wordpress (Porque lo estamos haciendo en local, aquí va la URL real del sitio web)
+  - Marcar la casilla que ignora SSL (Porque lo estamos haciendo en local)

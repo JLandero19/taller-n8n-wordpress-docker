@@ -14,6 +14,8 @@ services:
         @ini_set( 'display_errors', 0 );
         define( 'SCRIPT_DEBUG', true );
         define( 'WP_ENVIRONMENT_TYPE', 'local' );
+        define( 'WP_HOME', 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost:8080') );
+        define( 'WP_SITEURL', 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost:8080') );
     volumes:
       - wordpress-data:/var/www/html
     depends_on:
@@ -29,7 +31,7 @@ services:
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
       interval: 10s
       timeout: 5s
       retries: 5

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva entrada en el blog</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333333;">
+
+    <!-- Contenedor principal -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0"
+        style="background-color: #f4f6f9; padding: 30px 15px;">
+        <tr>
+            <td align="center">
+
+                <!-- Tarjeta del blog -->
+                <table width="600" cellpadding="0" cellspacing="0" border="0"
+                    style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+
+                    <!-- Cabecera estilo web -->
+                    <tr>
+                        <td style="background-color: #1e293b; padding: 25px 30px; text-align: left;">
+                            <span
+                                style="color: #38bdf8; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px;">Actualización
+                                del Blog</span>
+                            <h1 style="color: #ffffff; margin: 5px 0 0 0; font-size: 22px; font-weight: 600;">Blog de
+                                Inteligencia Artificial</h1>
+                        </td>
+                    </tr>
+
+                    <!-- Cuerpo del artículo -->
+                    <tr>
+                        <td style="padding: 35px 30px;">
+
+                            <!-- Etiqueta de novedad -->
+                            <p style="margin: 0 0 15px 0; font-size: 14px; color: #64748b;">
+                                Hola, hemos publicado un nuevo artículo que te puede interesar:
+                            </p>
+
+                            <!-- Título de la entrada (Variable de n8n) -->
+                            <h2 style="margin: 0 0 18px 0; font-size: 24px; line-height: 1.3; color: #0f172a;">
+                                {{ $json.title.rendered }}
+                            </h2>
+
+                            <!-- Extracto o contenido generado por Groq (Variable de n8n) -->
+                            <div style="font-size: 16px; line-height: 1.6; color: #475569; margin-bottom: 30px;">
+                                {{ $json.excerpt.rendered }}
+                            </div>
+
+                            <!-- Botón de acción -->
+                            <table cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td style="background-color: #2563eb; border-radius: 6px;">
+                                        <a href="{{ $json.link }}" target="_blank"
+                                            style="display: inline-block; padding: 14px 28px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 15px;">
+                                            Leer artículo completo &rarr;
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- Pie de página -->
+                    <tr>
+                        <td
+                            style="background-color: #f8fafc; padding: 20px 30px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 13px; color: #94a3b8;">
+                            <p style="margin: 0 0 5px 0;">Recibes este correo porque estás suscrito a las novedades de
+                                nuestro blog.</p>
+                            <p style="margin: 0;">&copy; 2026 Tu Empresa. Todos los derechos reservados.</p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+</body>
